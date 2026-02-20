@@ -1,0 +1,52 @@
+# Ammanuel Roberts
+# CSC 4210 
+MIN_INT32 = -2147483648
+MAX_INT32 = 2147483647
+def convert_number(n, f):
+    ovf = 0
+    sat = 0
+    if n > MAX_INT32:
+        n = MAX_INT32
+        ovf = 1
+        sat = 1
+    if n < MIN_INT32:
+        n = MIN_INT32
+        ovf = 1
+        sat = 1
+    if n >= 0:
+        b = bin(n)[2:].zfill(32)
+    else:
+        b = bin(n & 0xFFFFFFFF)[2:]
+    if f == 'BIN':
+        return b, ovf, sat
+    if f == 'HEX':
+        h = hex(int(b, 2))[2:].upper().zfill(8)
+        return '0x' + h, ovf, sat
+    if f == 'DEC':
+        return str(n), ovf, sat
+    return "Invalid", ovf, sat
+def run_tests():
+
+    print(convert_number(123, 'DEC'))
+    print(convert_number(123, 'BIN'))
+    print(convert_number(123, 'HEX'))
+
+    print(convert_number(0, 'DEC'))
+    print(convert_number(0, 'BIN'))
+    print(convert_number(0, 'HEX'))
+
+    print(convert_number(-123, 'DEC'))
+    print(convert_number(-123, 'BIN'))
+    print(convert_number(-123, 'HEX'))
+
+    print(convert_number(MAX_INT32, 'DEC'))
+    print(convert_number(MAX_INT32, 'BIN'))
+    print(convert_number(MAX_INT32, 'HEX'))
+    print(convert_number(MIN_INT32, 'DEC'))
+    print(convert_number(MIN_INT32, 'BIN'))
+    print(convert_number(MIN_INT32, 'HEX'))
+  
+    print(convert_number(MAX_INT32 + 1, 'DEC'))
+    print(convert_number(MIN_INT32 - 1, 'DEC'))
+if __name__ == "__main__":
+    run_tests()
